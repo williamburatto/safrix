@@ -1,0 +1,372 @@
+{
+  "versao": "2026-12-08",
+  "aviso": "Preços e custos marcados como hipotese=true são estimativas de trabalho, a substituir por cotações e projetos reais. Regras de mercado têm fonte e data; conferir antes de decidir.",
+  "premissas": {
+    "usd_brl": {
+      "valor": 5.4,
+      "hipotese": true,
+      "nota": "câmbio de trabalho; atualizar"
+    },
+    "eur_brl": {
+      "valor": 6.2,
+      "hipotese": true,
+      "nota": "câmbio de trabalho; atualizar"
+    },
+    "etanol_hidratado_brl_m3": {
+      "valor": 2680,
+      "fonte": "Cepea, hidratado Ribeirão Preto (jul./2026)"
+    },
+    "cbio_brl": {
+      "valor": 21.7,
+      "fonte": "NovaCana, média de nov./2026"
+    },
+    "cbio_por_m3_etanol_1g": {
+      "valor": 1.0,
+      "hipotese": true,
+      "nota": "varia com a nota de eficiência da usina"
+    },
+    "biometano_brl_nm3": {
+      "valor": 3.1,
+      "hipotese": true
+    },
+    "energia_brl_mwh": {
+      "valor": 220,
+      "hipotese": true
+    },
+    "diesel_renovavel_brl_t": {
+      "valor": 7200,
+      "hipotese": true
+    },
+    "eletricidade_eletrolise_brl_mwh": {
+      "valor": 300,
+      "hipotese": true,
+      "nota": "energia renovável contratada, fator de capacidade alto"
+    },
+    "taxa_desconto_real": {
+      "valor": 0.1,
+      "hipotese": true
+    },
+    "vida_util_anos": {
+      "valor": 15
+    }
+  },
+  "tecnologias": {
+    "atj_1g": {
+      "nome": "SAF por álcool-para-querosene (ATJ) a partir de etanol de cana (1G)",
+      "insumo": "etanol_1g_m3",
+      "produto": "saf_t",
+      "rendimento_t_hidrocarboneto_por_t_etanol": 0.55,
+      "fracao_saf": 0.88,
+      "capex_usd_por_t_ano": {
+        "valor": 6000,
+        "hipotese": true,
+        "nota": "primeira planta comercial (LanzaJet, EUA) custou cerca de US$ 300 mi para 10 mi de galões/ano; usado valor abaixo, de planta já não pioneira"
+      },
+      "opex_usd_por_t": {
+        "valor": 350,
+        "hipotese": true,
+        "nota": "hidrogênio, catalisador e utilidades"
+      },
+      "trl": 8,
+      "no_mundo": "LanzaJet Freedom Pines (Soperton, EUA): primeira planta comercial de etanol para SAF, ~10 mi de galões/ano, operação plena desde nov./2025",
+      "fonte": "https://asdnews.com/news/aerospace/2026/10/15/lanzajet-secures-financing-scale-saf-production-supply-global-customers"
+    },
+    "atj_2g": {
+      "nome": "SAF por ATJ a partir de etanol de bagaço (2G)",
+      "insumo": "bagaco_t",
+      "produto": "saf_t",
+      "rendimento_m3_e2g_por_t_bagaco": {
+        "valor": 0.28,
+        "hipotese": true
+      },
+      "rendimento_t_hidrocarboneto_por_t_etanol": 0.55,
+      "fracao_saf": 0.88,
+      "capex_e2g_brl_por_m3_ano": {
+        "valor": 14600,
+        "fonte": "Raízen Bonfim: R$ 1,2 bi para 82 mil m³/ano"
+      },
+      "opex_e2g_brl_por_m3": {
+        "valor": 1200,
+        "hipotese": true,
+        "nota": "enzimas e pré-tratamento"
+      },
+      "capex_usd_por_t_ano": {
+        "valor": 6000,
+        "hipotese": true
+      },
+      "opex_usd_por_t": {
+        "valor": 350,
+        "hipotese": true
+      },
+      "trl": 7,
+      "no_mundo": "E2G em escala só na Raízen (SP), que em dez./2026 concentrou a produção numa única planta (Univalem); ATJ comercial nos EUA",
+      "fonte": "https://forbes.com.br/forbes-agro/2026/12/raizen-revisa-operacao-de-e2g-e-concentra-producao-em-unidade-de-valparaiso-sp/"
+    },
+    "e2g": {
+      "nome": "Etanol de segunda geração (bagaço) vendido com prêmio de baixo carbono",
+      "insumo": "bagaco_t",
+      "produto": "etanol_2g_m3",
+      "rendimento_m3_e2g_por_t_bagaco": {
+        "valor": 0.28,
+        "hipotese": true
+      },
+      "capex_brl_por_m3_ano": {
+        "valor": 14600,
+        "fonte": "Raízen Bonfim: R$ 1,2 bi para 82 mil m³/ano"
+      },
+      "opex_brl_por_m3": {
+        "valor": 1200,
+        "hipotese": true
+      },
+      "premio_sobre_1g": {
+        "valor": 0.3,
+        "hipotese": true,
+        "nota": "a Raízen relatou prêmio de até 2x em contratos de curto prazo; usado 30%"
+      },
+      "cbio_por_m3": {
+        "valor": 1.5,
+        "hipotese": true
+      },
+      "mwh_por_t_bagaco_cogeracao": {
+        "valor": 0.45,
+        "hipotese": true,
+        "nota": "energia que deixa de ser exportada"
+      },
+      "trl": 8,
+      "no_mundo": "Raízen: maior produtora mundial de E2G; plano de 20 plantas reduzido e produção concentrada em uma unidade em dez./2026",
+      "fonte": "https://agfeed.com.br/negocios/projeto-de-e2g-da-raizen-que-previa-20-usinas-encolhe-ainda-mais-e-fica-concentrado-em-apenas-uma-planta"
+    },
+    "beccs": {
+      "nome": "Captura e armazenamento do CO2 da fermentação (BECCS)",
+      "insumo": "etanol_1g_m3",
+      "produto": "co2_t",
+      "t_co2_por_m3_etanol": 0.75,
+      "fracao_capturada": 0.9,
+      "capex_brl_por_t_ano": {
+        "valor": 1100,
+        "hipotese": true,
+        "nota": "ordem de grandeza do projeto da FS (cerca de R$ 500 mi)"
+      },
+      "opex_brl_por_t": {
+        "valor": 150,
+        "hipotese": true
+      },
+      "credito_remocao_usd_t": {
+        "valor": 150,
+        "fonte": "FS: venda a US$ 150/t de remoção (AgFeed)"
+      },
+      "cbio_por_t_co2_capturado": {
+        "valor": 1.0,
+        "hipotese": true,
+        "nota": "redução da intensidade de carbono no RenovaBio; não soma com o crédito de remoção da mesma tonelada"
+      },
+      "trl": 8,
+      "no_mundo": "FS (Lucas do Rio Verde, MT): projeto-piloto de BECCS com R$ 384,3 mi do BNDES e injeção prevista para set./2026; nos EUA, etanol com captura chega a ~US$ 0,70–0,75/galão no 45Z",
+      "fonte": "https://forbes.com.br/forbes-agro/2026/06/fs-vende-10-mil-creditos-de-remocao-de-carbono-para-trading-global-freepoint-europe/",
+      "requisito": "reservatório geológico licenciado a distância viável da usina",
+      "nota_mercado": "Demanda voluntária ainda pequena: a FS vendeu 10 mil créditos; parte do CO2 pode ir para CBIO, nunca a mesma tonelada nos dois"
+    },
+    "biometanol": {
+      "nome": "Bio-metanol a partir de biometano, para navios",
+      "insumo": "biometano_nm3",
+      "produto": "metanol_t",
+      "nm3_por_t_metanol": {
+        "valor": 855,
+        "hipotese": true
+      },
+      "capex_usd_por_t_ano": {
+        "valor": 1200,
+        "hipotese": true
+      },
+      "opex_usd_por_t": {
+        "valor": 100,
+        "hipotese": true
+      },
+      "trl": 8,
+      "no_mundo": "Bio-metanol em 2025 a ~US$ 2.500/t equivalente de diesel marítimo, cerca de 3 vezes o fóssil; produção mundial de 2,2 Mt; CMA CGM prepara ~200 navios bicombustível até 2031",
+      "fonte": "https://www.marinelink.com/news/biomethanol-gaining-traction-alternative-536931"
+    },
+    "emetanol": {
+      "nome": "e-metanol: CO2 da fermentação + hidrogênio de eletrólise",
+      "insumo": "co2_t",
+      "produto": "metanol_t",
+      "t_co2_por_t_metanol": 1.375,
+      "mwh_por_t_metanol": 10.3,
+      "capex_usd_por_t_ano": {
+        "valor": 4000,
+        "hipotese": true,
+        "nota": "eletrolisador, síntese e armazenamento de hidrogênio"
+      },
+      "opex_usd_por_t": {
+        "valor": 120,
+        "hipotese": true
+      },
+      "trl": 7,
+      "no_mundo": "FS estuda planta de e-metanol em Primavera do Leste (MT) com CO2 da fermentação; e-combustíveis ainda sem decisão final de investimento em larga escala na UE",
+      "fonte": "https://eixos.com.br/combustiveis-e-bioenergia/fs-estuda-novo-poco-de-armazenamento-de-carbono/"
+    }
+  },
+  "mercados": {
+    "BR_ProBioQAV": {
+      "nome": "Brasil — ProBioQAV (aviação doméstica)",
+      "regra": "operadores aéreos reduzem emissões com SAF: 1% a partir de 2027, 2% em 2029, 10% em 2037; normas da ANP e ANAC até 18/12/2026",
+      "produtos": {
+        "saf_t": {
+          "preco_eur_t": 1730,
+          "hipotese": true,
+          "nota": "paridade com a referência europeia menos 10%; sem preço doméstico publicado"
+        }
+      },
+      "elegivel": {
+        "etanol_1g_m3": true,
+        "bagaco_t": true
+      },
+      "fonte": "https://www.mayerbrown.com/pt/insights/publications/2026/09/sustainable-aviation-fuel-saf-anac-launches-public-consultation-following-the-issuance-of-the-regulatory-decree",
+      "atualizado": "2026-09-18"
+    },
+    "UE_ReFuelEU": {
+      "nome": "União Europeia — ReFuelEU Aviation",
+      "regra": "2% de SAF desde 2025, 6% em 2030; exclui biocombustíveis de culturas alimentares (etanol de cana 1G fica fora); bagaço entra como matéria-prima avançada",
+      "produtos": {
+        "saf_t": {
+          "preco_eur_t": 1925,
+          "fonte": "EASA, preço de referência de 2025 para biocombustível de aviação (fóssil: € 640/t)"
+        }
+      },
+      "elegivel": {
+        "etanol_1g_m3": false,
+        "bagaco_t": true
+      },
+      "fonte": "https://www.fastmarkets.com/insights/eu-saf-supply-exceeds-first-refueleu-target-feedstock-reliance-remains-high-easa/",
+      "atualizado": "2026-09-17",
+      "nota_preco": "Mercado à vista mais alto: SAF a ~US$ 2.830/t no 2º tri/2026 (BNEF)"
+    },
+    "EUA_45Z": {
+      "nome": "Estados Unidos — crédito 45Z",
+      "regra": "até US$ 1,00/galão para combustível produzido nos EUA até 2029; prêmio do SAF eliminado; etanol de cana brasileiro para ATJ só vale para combustível de antes de 2026",
+      "produtos": {
+        "saf_t": {
+          "preco_eur_t": 0,
+          "nota": "sem acesso ao crédito para matéria-prima brasileira"
+        }
+      },
+      "elegivel": {
+        "etanol_1g_m3": false,
+        "bagaco_t": false
+      },
+      "fonte": "https://www.pwc.com/us/en/tax-services/publications/insights/assets/pwc-new-doe-guidelines-add-clarity-to-section-45z-clean-fuel-credits.pdf",
+      "atualizado": "2026-09-08"
+    },
+    "JP_SAF": {
+      "nome": "Japão — metas de SAF e etanol",
+      "regra": "meta de 10% de SAF em 2030 (obrigação de fornecimento em 7 aeroportos); E10 em 2030 e E20 em 2040, com 4–5 Mt de etanol potencialmente importado",
+      "produtos": {
+        "saf_t": {
+          "preco_eur_t": 1925,
+          "hipotese": true,
+          "nota": "sem preço de referência público; usada a europeia"
+        }
+      },
+      "elegivel": {
+        "etanol_1g_m3": true,
+        "bagaco_t": true
+      },
+      "nota_elegibilidade": "etanol de cana com valores do CORSIA; confirmar critérios japoneses de ciclo de vida",
+      "fonte": "https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/072726-japan-plans-to-mandate-5-saf-blend-from-2030-with-7-airports-levy",
+      "atualizado": "2026-07-27"
+    },
+    "IN_SAF": {
+      "nome": "Índia — metas indicativas de SAF",
+      "regra": "1% em 2027, 2% em 2028, 5% em 2030 (voos internacionais); governo prefere produção local e limita importação",
+      "produtos": {
+        "saf_t": {
+          "preco_eur_t": 0,
+          "nota": "mercado pouco acessível à importação"
+        }
+      },
+      "elegivel": {
+        "etanol_1g_m3": false,
+        "bagaco_t": false
+      },
+      "fonte": "https://www.argusmedia.com/news-and-insights/latest-market-news/2836514-india-readies-for-2027-saf-blending-mandate",
+      "atualizado": "2026-06-08"
+    },
+    "MAR_UE": {
+      "nome": "Navegação — FuelEU Maritime e IMO",
+      "regra": "FuelEU vale nos portos europeus; a IMO adiou pela segunda vez, em 4/12/2026, o Net-Zero Framework, com adoção possível em out./2027",
+      "produtos": {
+        "metanol_t": {
+          "preco_usd_t": 1165,
+          "nota": "US$ 2.500/t equivalente de diesel marítimo convertidos para metanol (energia 19,9 vs 42,7 GJ/t)"
+        },
+        "emetanol_t": {
+          "preco_usd_t": 1500,
+          "hipotese": true,
+          "nota": "sem preço público de contratos; pode valer mais na UE pelo multiplicador de combustíveis sintéticos"
+        }
+      },
+      "elegivel": {
+        "biometano_nm3": true,
+        "co2_t": true
+      },
+      "fonte": "https://www.wri.org/news/statement-another-delay-imo-leaves-shipping-industry-without-certainty-it-needs",
+      "atualizado": "2026-12-04"
+    },
+    "REMOCAO_VOL": {
+      "nome": "Créditos de remoção de carbono (mercado voluntário)",
+      "regra": "compradores pagam pela tonelada removida e armazenada, com certificação (ex.: Gold Standard)",
+      "produtos": {
+        "co2_t": {
+          "preco_usd_t": 150,
+          "fonte": "FS: US$ 150/t em uma das vendas"
+        }
+      },
+      "elegivel": {
+        "etanol_1g_m3": true
+      },
+      "fonte": "https://agfeed.com.br/esg/fs-acerta-venda-futura-de-creditos-de-carbono-e-preve-beccs-para-2026",
+      "atualizado": "2026-06-22"
+    },
+    "BR_RENOVABIO": {
+      "nome": "Brasil — mercado de etanol e RenovaBio",
+      "regra": "etanol vendido no mercado interno, com CBIO pela nota de eficiência",
+      "produtos": {
+        "etanol_2g_m3": {
+          "preco_brl_m3": 2680
+        }
+      },
+      "elegivel": {
+        "bagaco_t": true,
+        "etanol_1g_m3": true
+      },
+      "fonte": "https://www.novacana.com/noticias/ha-um-mes-para-prazo-do-renovabio-distribuidoras-atingiram-59-7-da-meta",
+      "atualizado": "2026-11-30"
+    }
+  },
+  "rotas_por_mercado": {
+    "atj_1g": [
+      "BR_ProBioQAV",
+      "JP_SAF",
+      "UE_ReFuelEU",
+      "EUA_45Z"
+    ],
+    "atj_2g": [
+      "UE_ReFuelEU",
+      "BR_ProBioQAV",
+      "JP_SAF"
+    ],
+    "e2g": [
+      "BR_RENOVABIO"
+    ],
+    "beccs": [
+      "REMOCAO_VOL",
+      "BR_RENOVABIO"
+    ],
+    "biometanol": [
+      "MAR_UE"
+    ],
+    "emetanol": [
+      "MAR_UE"
+    ]
+  }
+}

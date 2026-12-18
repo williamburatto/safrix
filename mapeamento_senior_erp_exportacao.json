@@ -1,0 +1,34 @@
+{
+  "nome": "senior_erp_exportacao",
+  "sistema": "ERP Senior — relatórios exportados",
+  "versao": "0.1",
+  "situacao": "hipotese",
+  "notas": "Hipótese de trabalho: produção por apontamento diário e preços pelo faturamento (notas fiscais sem impostos). Confirmar relatórios e colunas com a Senior.",
+  "entidades": {
+    "unidade": {
+      "origem": "erp_unidades.csv",
+      "campos": {"unidade_id": "CODFIL", "nome": "NOMFIL", "uf": "SIGUFS", "cap_acucar_t": "CAP_ACUCAR_T_SEM", "cap_destilaria_m3": "CAP_ETANOL_M3_SEM", "cap_anidro_m3": "CAP_ANIDRO_M3_SEM", "cap_upgrading_nm3": "CAP_BIOMETANO_NM3_SEM", "cap_motores_mw": "CAP_MOTORES_MW"}
+    },
+    "producao": {
+      "origem": "erp_producao_diaria.csv",
+      "formato_data": "%d/%m/%Y",
+      "agregar_semana": true,
+      "campos": {"unidade_id": "CODFIL", "semana": "DATA_APONTAMENTO", "acucar_t": "ACUCAR_KG", "anidro_m3": "ANIDRO_L", "hidratado_m3": "HIDRATADO_L", "energia_mwh": "ENERGIA_KWH", "biometano_nm3": "BIOMETANO_M3"},
+      "conversoes": {"acucar_t": "kg_para_t", "anidro_m3": "l_para_m3", "hidratado_m3": "l_para_m3", "energia_mwh": "kwh_para_mwh"}
+    },
+    "preco": {
+      "origem": "erp_faturamento.csv",
+      "formato_data": "%d/%m/%Y",
+      "agregar_semana": true,
+      "fixos": {"fonte": "realizado"},
+      "campos": {"semana": "DATA_EMISSAO", "produto": "PRODUTO", "preco": "PRECO_UNIT_SEM_IMPOSTOS"},
+      "produtos": {"ACUCAR VHP": "acucar_t", "ETANOL ANIDRO": "anidro_m3", "ETANOL HIDRATADO": "hidratado_m3", "ENERGIA ELETRICA": "energia_mwh", "CBIO": "cbio"}
+    },
+    "contrato": {
+      "origem": "erp_contratos.csv",
+      "formato_data": "%d/%m/%Y",
+      "campos": {"contrato_id": "NUMCTR", "produto": "PRODUTO", "volume": "VOLUME", "preco": "PRECO", "inicio": "DATA_INICIO", "fim": "DATA_FIM", "contraparte": "CLIENTE"},
+      "produtos": {"ACUCAR VHP": "acucar_t", "ETANOL ANIDRO": "anidro_m3", "ETANOL HIDRATADO": "hidratado_m3"}
+    }
+  }
+}

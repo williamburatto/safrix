@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safrix"
+version = "0.9.1"
+description = "Decisão, prova e crédito para usinas de bioenergia: cana, milho, biogás e biometano"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy>=1.9", "pandas", "matplotlib", "requests", "PyJWT[crypto]>=2.8", "cryptography"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+app = ["streamlit>=1.42", "Authlib>=1.3"]
+
+[project.scripts]
+safrix = "safrix_cli:main"
+
+# Todos os módulos ficam na raiz do repositório (sem pastas), com o prefixo safrix_.
+[tool.setuptools]
+py-modules = ['safrix', 'safrix_acesso', 'safrix_adocao', 'safrix_api', 'safrix_auditoria', 'safrix_bancavel', 'safrix_benchmark', 'safrix_biodigestor', 'safrix_carteira', 'safrix_certificacao', 'safrix_cli', 'safrix_conectores', 'safrix_config', 'safrix_configuracao', 'safrix_consorcio', 'safrix_estruturacao', 'safrix_expansao', 'safrix_geo', 'safrix_horizonte', 'safrix_instalacao', 'safrix_integridade', 'safrix_investidor', 'safrix_lastro', 'safrix_lgpd', 'safrix_medicao', 'safrix_milho', 'safrix_modelo', 'safrix_monitor_regras', 'safrix_otimizador', 'safrix_pacote_credor', 'safrix_paises', 'safrix_parametros', 'safrix_parceiros', 'safrix_piloto', 'safrix_plataforma', 'safrix_polo_granjas', 'safrix_polos', 'safrix_premissas', 'safrix_previsao', 'safrix_regulatorio', 'safrix_relatorio', 'safrix_rotas', 'safrix_saude', 'safrix_sensibilidade', 'safrix_textos', 'safrix_wsgi']
+
+[tool.setuptools.data-files]
+"share/safrix" = ["textos_app.json", "regras_regulatorias.json", "rotas_combustiveis.json", "paises.json",
+                  "mapeamento_gatec_exportacao.json", "mapeamento_senior_erp_exportacao.json", "mapeamento_planilha_padrao.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]

@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Safrix — Modelo de Dados da Usina v1.0",
+  "$defs": {
+    "unidade": {
+      "type": "object",
+      "description": "Uma unidade industrial (usina) e suas capacidades semanais.",
+      "properties": {
+        "unidade_id": {
+          "type": "string",
+          "description": "Código da unidade na origem",
+          "x-origem": "ERP: filial/estabelecimento"
+        },
+        "nome": {
+          "type": "string",
+          "description": "Nome da unidade",
+          "x-origem": "ERP"
+        },
+        "uf": {
+          "type": "string",
+          "description": "Estado (sigla)",
+          "x-origem": "ERP"
+        },
+        "cap_acucar_t": {
+          "type": "number",
+          "description": "Capacidade da fábrica de açúcar",
+          "x-unidade": "t/semana",
+          "x-origem": "Engenharia industrial",
+          "minimum": 0
+        },
+        "cap_destilaria_m3": {
+          "type": "number",
+          "description": "Capacidade de etanol total",
+          "x-unidade": "m3/semana",
+          "x-origem": "Engenharia industrial",
+          "minimum": 0
+        },
+        "cap_anidro_m3": {
+          "type": "number",
+          "description": "Capacidade de desidratação",
+          "x-unidade": "m3/semana",
+          "x-origem": "Engenharia industrial",
+          "minimum": 0
+        },
+        "cap_upgrading_nm3": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Purificação a biometano",
+          "x-unidade": "Nm3/semana",
+          "x-origem": "Engenharia industrial",
+          "minimum": 0
+        },
+        "cap_motores_mw": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Geração elétrica com biogás",
+          "x-unidade": "MW",
+          "x-origem": "Engenharia industrial",
+          "minimum": 0
+        },
+        "municipio": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Município",
+          "x-origem": "ERP"
+        },
+        "grupo": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Grupo econômico",
+          "x-origem": "ERP"
+        }
+      },
+      "required": [
+        "unidade_id",
+        "nome",
+        "uf",
+        "cap_acucar_t",
+        "cap_destilaria_m3",
+        "cap_anidro_m3"
+      ]
+    },
+    "moagem": {
+      "type": "object",
+      "description": "Cana processada na semana e sua qualidade.",
+      "properties": {
+        "unidade_id": {
+          "type": "string",
+          "description": "Código da unidade",
+          "x-origem": "GAtec"
+        },
+        "semana": {
+          "type": "string",
+          "description": "Semana ISO (AAAA-Www)",
+          "x-origem": "GAtec: data da pesagem",
+          "pattern": "^\\d{4}-W(0[1-9]|[1-4]\\d|5[0-3])$"
+        },
+        "cana_t": {
+          "type": "number",
+          "description": "Cana moída",
+          "x-unidade": "t",
+          "x-origem": "GAtec: pesagem/balança (CTT)",
+          "minimum": 0
+        },
+        "atr_kg_t": {
+          "type": "number",
+          "description": "ATR médio",
+          "x-unidade": "kg/t",
+          "x-origem": "GAtec / laboratório PCTS",
+          "minimum": 60,
+          "maximum": 200
+        }
+      },
+      "required": [
+        "unidade_id",
+        "semana",
+        "cana_t",
+        "atr_kg_t"
+      ]
+    },
+    "producao": {
+      "type": "object",
+      "description": "O que a usina de fato produziu e destinou na semana (a decisão real).",
+      "properties": {
+        "unidade_id": {
+          "type": "string",
+          "description": "Código da unidade",
+          "x-origem": "ERP: apontamento de produção"
+        },
+        "semana": {
+          "type": "string",
+          "description": "Semana ISO",
+          "x-origem": "ERP",
+          "pattern": "^\\d{4}-W(0[1-9]|[1-4]\\d|5[0-3])$"
+        },
+        "acucar_t": {
+          "type": "number",
+          "description": "Açúcar produzido",
+          "x-unidade": "t",
+          "x-origem": "ERP: produção",
+          "minimum": 0
+        },
+        "anidro_m3": {
+          "type": "number",
+          "description": "Etanol anidro produzido",
+          "x-unidade": "m3",
+          "x-origem": "ERP: produção",
+          "minimum": 0
+        },
+        "hidratado_m3": {
+          "type": "number",
+          "description": "Etanol hidratado produzido",
+          "x-unidade": "m3",
+          "x-origem": "ERP: produção",
+          "minimum": 0
+        },
+        "energia_mwh": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Energia de biogás exportada",
+          "x-unidade": "MWh",
+          "x-origem": "ERP / medição CCEE",
+          "minimum": 0
+        },
+        "biometano_nm3": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Biometano vendido ou usado",
+          "x-unidade": "Nm3",
+          "x-origem": "ERP / medição",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "unidade_id",
+        "semana",
+        "acucar_t",
+        "anidro_m3",
+        "hidratado_m3"
+      ]
+    },
+    "preco": {
+      "type": "object",
+      "description": "Preço médio de um produto na semana (venda realizada ou referência).",
+      "properties": {
+        "semana": {
+          "type": "string",
+          "description": "Semana ISO",
+          "x-origem": "ERP: faturamento / mesa",
+          "pattern": "^\\d{4}-W(0[1-9]|[1-4]\\d|5[0-3])$"
+        },
+        "produto": {
+          "type": "string",
+          "description": "acucar_t, anidro_m3, hidratado_m3, energia_mwh, cbio, cgob ou biometano_*",
+          "x-origem": "ERP"
+        },
+        "preco": {
+          "type": "number",
+          "description": "Preço médio, sem impostos",
+          "x-unidade": "R$ por unidade do produto",
+          "x-origem": "ERP: notas fiscais",
+          "minimum": 0
+        },
+        "fonte": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "realizado, previsto ou referência"
+        }
+      },
+      "required": [
+        "semana",
+        "produto",
+        "preco"
+      ]
+    },
+    "contrato": {
+      "type": "object",
+      "description": "Venda já fechada que limita a decisão (ex.: açúcar com hedge).",
+      "properties": {
+        "contrato_id": {
+          "type": "string",
+          "description": "Número do contrato",
+          "x-origem": "ERP: vendas/contratos"
+        },
+        "produto": {
+          "type": "string",
+          "description": "Produto contratado",
+          "x-origem": "ERP"
+        },
+        "volume": {
+          "type": "number",
+          "description": "Volume total",
+          "x-unidade": "unidade do produto",
+          "x-origem": "ERP",
+          "minimum": 0
+        },
+        "preco": {
+          "type": "number",
+          "description": "Preço contratado",
+          "x-unidade": "R$ por unidade",
+          "x-origem": "ERP",
+          "minimum": 0
+        },
+        "inicio": {
+          "type": "string",
+          "description": "Semana de início",
+          "x-origem": "ERP",
+          "pattern": "^\\d{4}-W(0[1-9]|[1-4]\\d|5[0-3])$"
+        },
+        "fim": {
+          "type": "string",
+          "description": "Semana de fim",
+          "x-origem": "ERP",
+          "pattern": "^\\d{4}-W(0[1-9]|[1-4]\\d|5[0-3])$"
+        },
+        "contraparte": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Cliente",
+          "x-origem": "ERP",
+          "x-dado-pessoal": true
+        }
+      },
+      "required": [
+        "contrato_id",
+        "produto",
+        "volume",
+        "preco",
+        "inicio",
+        "fim"
+      ]
+    },
+    "fornecedor": {
+      "type": "object",
+      "description": "Fornecedor de cana ou de matéria-prima (pode ser pessoa física).",
+      "properties": {
+        "fornecedor_id": {
+          "type": "string",
+          "description": "Código do fornecedor",
+          "x-origem": "GAtec: cadastro de fornecedores"
+        },
+        "nome": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Nome ou razão social",
+          "x-origem": "GAtec",
+          "x-dado-pessoal": true
+        },
+        "cpf_cnpj": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CPF ou CNPJ",
+          "x-origem": "GAtec",
+          "x-dado-pessoal": true
+        },
+        "municipio": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Município",
+          "x-origem": "GAtec"
+        },
+        "cana_t": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Cana entregue na safra",
+          "x-unidade": "t",
+          "x-origem": "GAtec",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "fornecedor_id"
+      ]
+    }
+  }
+}

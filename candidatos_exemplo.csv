@@ -1,0 +1,13 @@
+nome,uf,substrato,nm3_dia,km_gasoduto,km_rede_distribuicao,km_cliente,frota_nm3_dia
+Usina A (vinhaça),SP,vinhaça e torta,45000,6,4,150,25000
+Usina B (vinhaça),GO,vinhaça e torta,38000,60,40,180,22000
+Usina C (milho),MT,vinhaça de milho,30000,220,200,250,18000
+Usina D (vinhaça),MS,vinhaça e torta,28000,35,30,90,15000
+Usina E (vinhaça),PE,vinhaça e torta,18000,25,12,10,9000
+Usina F (vinhaça),MG,vinhaça e torta,25000,40,18,60,12000
+Polo G (dejetos),SC,dejeto suíno,12000,70,25,12,3000
+Polo H (dejetos),PR,dejeto suíno e aves,15000,50,8,30,4000
+Aterro I,BA,resíduo urbano,22000,15,10,20,0
+Usina J (vinhaça),AL,vinhaça e torta,16000,30,20,14,8000
+Polo K (dejetos),RS,dejeto suíno,10000,90,35,8,2500
+Aterro L,CE,resíduo urbano,14000,20,6,25,0

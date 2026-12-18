@@ -1,0 +1,70 @@
+{
+  "versao": "2026-12-10",
+  "editar": "Este arquivo pode ser editado direto no GitHub, sem mexer em código. Mantenha as aspas e as vírgulas; os testes avisam se algo quebrar.",
+  "tour": [
+    {
+      "titulo": "1. O que o Safrix faz",
+      "texto": "Decide o que a usina produz na semana (açúcar, anidro, hidratado, energia, biometano), prevê preços e metano, mede o carbono e transforma a produção em garantia para crédito (lastro de CPR)."
+    },
+    {
+      "titulo": "2. Comece pelos dados",
+      "texto": "Na aba Dados, carregue as exportações da GAtec e do ERP ou use os dados de demonstração. Nada aqui é real enquanto o modo de demonstração estiver ligado."
+    },
+    {
+      "titulo": "3. Veja o plano da semana",
+      "texto": "Na aba Plano da semana, o Safrix mostra quanto produzir de cada produto e quanto isso rende. Registre se vai seguir ou ajustar o plano, e por quê."
+    },
+    {
+      "titulo": "4. Confira o risco",
+      "texto": "Previsão de preços mostra a faixa provável das próximas semanas; Biometano e carbono mostra quanto metano a planta garante entregar."
+    },
+    {
+      "titulo": "5. Leve ao banco",
+      "texto": "Lastro e certificação calcula quanto da produção pode garantir crédito e testa se esse número é confiável."
+    },
+    {
+      "titulo": "6. Dúvidas e problemas",
+      "texto": "Use o glossário abaixo. Se algo parecer errado, anote a aba, o que fez e o que esperava, e abra um 'Problema' no GitHub do projeto."
+    }
+  ],
+  "glossario": {
+    "ATR": "Açúcares totais recuperáveis: quanto açúcar dá para tirar de cada tonelada de cana. É a 'matéria-prima' que o plano divide entre açúcar e etanol.",
+    "Mix": "A divisão do ATR entre açúcar e etanol na semana.",
+    "Anidro": "Etanol misturado à gasolina.",
+    "Hidratado": "Etanol vendido direto no posto.",
+    "CBIO": "Crédito de descarbonização do RenovaBio, gerado por cada tonelada de CO2 evitada com o etanol.",
+    "CGOB": "Certificado de garantia de origem do biometano; comprova que o gás é renovável.",
+    "Biometano": "Gás renovável feito a partir da vinhaça e de outros resíduos; substitui gás natural e diesel.",
+    "Vinhaça": "Resíduo líquido da produção de etanol; alimenta o biodigestor.",
+    "Biodigestor": "Tanque onde microrganismos transformam a vinhaça em biogás.",
+    "Gêmeo digital": "Modelo no computador que se comporta como o biodigestor real e prevê sua produção.",
+    "P10": "Valor que é superado em 9 de cada 10 casos. É o número conservador que se pode prometer.",
+    "Lastro": "Parte da produção futura que serve de garantia para um empréstimo.",
+    "CPR": "Cédula de Produto Rural: título em que a usina promete entregar produto (ou seu valor) no futuro.",
+    "Intensidade de carbono": "Quanto CO2 é emitido por unidade de energia do combustível (gCO2e/MJ). Quanto menor, melhor.",
+    "Piloto sombra": "Fase em que o Safrix recomenda, mas a usina decide como sempre; depois se compara o resultado das duas decisões.",
+    "Backtest": "Teste do modelo no passado: como ele teria se saído se estivesse em uso.",
+    "Premissa": "Número que o modelo usa e que ainda precisa ser confirmado com dados reais.",
+    "Alavancagem": "Dívida líquida dividida pelo EBITDA: quantos anos de geração de caixa operacional pagariam a dívida. Acima de 3 a 3,5 vezes, o banco considera arriscado.",
+    "EBITDA": "Geração de caixa da operação antes de juros, impostos e depreciação.",
+    "Custo de capital": "Retorno mínimo que o capital investido precisa render para valer a pena. Usina que rende menos destrói valor.",
+    "Volume garantido": "Volume que a planta entrega com 90% de chance (P10 da previsão do gêmeo do biodigestor).",
+    "Prontidão para crédito": "Nota de 0 a 100 que soma o que o credor costuma exigir: medição íntegra, dados completos, lastro testado, histórico, carbono e regras em dia.",
+    "DDGS": "Grãos secos de destilaria: o resíduo proteico do milho depois do etanol, vendido como ração."
+  },
+  "ajuda": {
+    "dados": "Carregue as planilhas exportadas da GAtec e do ERP. O Safrix confere colunas, unidades e valores fora da faixa antes de gravar. Os dados ficam cifrados e com trilha de auditoria.",
+    "plano": "Os números de cima são o plano recomendado. A tabela 'quanto vale uma unidade a mais' mostra onde investir: quanto maior o valor, mais a capacidade limita a receita. No fim, registre se vai seguir o plano.",
+    "previsao": "A linha do meio é a previsão mais provável; as outras duas formam a faixa em que o preço deve ficar 8 em cada 10 vezes. Se o modelo perde do 'preço da última semana', o app avisa.",
+    "piloto": "Compara a decisão real da usina com a do Safrix, nos mesmos preços. O ganho vem com uma faixa de incerteza: só conta como ganho se a faixa ficar acima de zero.",
+    "biometano": "O gêmeo do biodigestor é ajustado com as medições da planta. O número 'garantido' é o P10: o volume que a planta entrega com 90% de chance.",
+    "lastro": "O lastro é o P10 do valor da produção, com descontos por risco. O teste para a certificadora confere se o lastro falhou em cerca de 1 safra a cada 10.",
+    "rotas": "Compara novos combustíveis (SAF, metanol, captura de CO2) país a país, com retorno, preço de equilíbrio e regras.",
+    "regras": "O monitor lê atos normativos e aponta os que mudam o plano. A tabela de premissas lista o que ainda precisa ser confirmado.",
+    "adocao": "Mostra se o Safrix entrou na rotina: semanas com plano consultado, planos seguidos e decisões com motivo registrado.",
+    "lgpd": "Trilha de auditoria que não pode ser apagada, registro das operações de tratamento e atendimento aos direitos do titular.",
+    "saude": "Para grupos com várias usinas. Mostra se a dívida cabe na geração de caixa, a chance de passar do limite com juros, seca ou queda de preço, quais usinas criam valor e o caminho de volta: investir em etapas, Safrix e, se preciso, vender as usinas que destroem menos valor.",
+    "estruturacao": "Para usinas pequenas e médias. Responda as perguntas de cada dimensão; o Safrix dá o nível de maturidade, um plano de 12 meses com as ações que mais rendem primeiro e o que falta para usar a produção como garantia de crédito.",
+    "telas": "As quatro telas que cada comprador recebe. Usina de milho: o plano da semana com a margem em faixa (pior e melhor caso prováveis), a hora de comprar milho, o estoque de cavaco da caldeira e quanto pode ir para uma CPR. Consórcio de biometano: quanto cada planta entrega com 90% de chance e qual grupo atinge a meta da distribuidora. Relatório para o credor: o pacote assinado que o banco confere sozinho, com a nota de prontidão e o que falta. Polo de granjas: quanto cada produtor ganha por mês e os passos até o pedido de crédito. Todos os dados são de demonstração."
+  }
+}

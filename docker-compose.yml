@@ -1,0 +1,25 @@
+# Piloto e versão comercial: app + API sobre o mesmo volume de dados.
+# Segredos vêm de um arquivo .env (não versionado): SAFRIX_CHAVE_MESTRA, SAFRIX_OIDC_*.
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      SAFRIX_AMBIENTE: piloto
+      SAFRIX_DB: /dados/safrix.db
+    volumes: [dados:/dados]
+    ports: ["8501:8501"]
+  api:
+    build: .
+    command: ["gunicorn", "-b", "0.0.0.0:8080", "-w", "2", "safrix_wsgi:application"]
+    env_file: .env
+    environment:
+      SAFRIX_AMBIENTE: piloto
+      SAFRIX_DB: /dados/safrix.db
+    volumes: [dados:/dados]
+    ports: ["8080:8080"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/saude')"]
+      interval: 30s
+volumes:
+  dados:

@@ -1,0 +1,20 @@
+{
+  "nome": "gatec_exportacao",
+  "sistema": "GAtec (Senior) — relatórios exportados",
+  "versao": "0.1",
+  "situacao": "hipotese",
+  "notas": "Nomes de arquivos e colunas são hipóteses de trabalho, a confirmar com a GAtec/Senior antes do piloto. Só este arquivo muda quando os nomes reais chegarem.",
+  "entidades": {
+    "moagem": {
+      "origem": "gatec_moagem_diaria.csv",
+      "formato_data": "%d/%m/%Y",
+      "agregar_semana": true,
+      "campos": {"unidade_id": "COD_UNIDADE", "semana": "DATA_MOAGEM", "cana_t": "PESO_LIQUIDO_KG", "atr_kg_t": "ATR_KG_T"},
+      "conversoes": {"cana_t": "kg_para_t"}
+    },
+    "fornecedor": {
+      "origem": "gatec_fornecedores.csv",
+      "campos": {"fornecedor_id": "COD_FORNECEDOR", "nome": "NOME_FORNECEDOR", "cpf_cnpj": "CPF_CNPJ", "municipio": "MUNICIPIO", "cana_t": "CANA_ENTREGUE_T"}
+    }
+  }
+}

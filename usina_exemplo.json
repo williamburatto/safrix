@@ -1,0 +1,21 @@
+{
+  "usina": {
+    "nome": "Usina Exemplo",
+    "uf": "SP",
+    "cana_t": 120000,
+    "atr_kg_t": 140,
+    "cap_acucar_t": 9000,
+    "cap_destilaria_m3": 6000,
+    "cap_anidro_m3": 3000,
+    "acucar_min_t": 3000,
+    "ch4_nm3_por_m3_etanol": 60,
+    "cap_upgrading_nm3": 280000,
+    "cap_motores_mw": 8,
+    "neea_anidro": 60,
+    "neea_hidratado": 60,
+    "fracao_elegivel": 0.85
+  },
+  "precos": {"acucar_t": 1750, "anidro_m3": 3000, "hidratado_m3": 2680, "cbio": 26, "cgob": 60},
+  "custos": {"upgrading": 0.35},
+  "tanques": {"cap_anidro_m3": 15000, "cap_hidratado_m3": 20000}
+}

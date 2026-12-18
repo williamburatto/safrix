@@ -1,0 +1,13 @@
+{
+  "nome": "planilha_padrao",
+  "sistema": "Planilha padrão Safrix (já no formato do MDU)",
+  "versao": "1.0",
+  "situacao": "confirmado",
+  "notas": "Para usinas sem integração: uma aba/arquivo por entidade, com os nomes de campo do MDU.",
+  "entidades": {
+    "unidade": {"origem": "unidade.csv", "campos": {"unidade_id": "unidade_id", "nome": "nome", "uf": "uf", "cap_acucar_t": "cap_acucar_t", "cap_destilaria_m3": "cap_destilaria_m3", "cap_anidro_m3": "cap_anidro_m3"}},
+    "moagem": {"origem": "moagem.csv", "campos": {"unidade_id": "unidade_id", "semana": "semana", "cana_t": "cana_t", "atr_kg_t": "atr_kg_t"}},
+    "producao": {"origem": "producao.csv", "campos": {"unidade_id": "unidade_id", "semana": "semana", "acucar_t": "acucar_t", "anidro_m3": "anidro_m3", "hidratado_m3": "hidratado_m3"}},
+    "preco": {"origem": "preco.csv", "campos": {"semana": "semana", "produto": "produto", "preco": "preco"}}
+  }
+}

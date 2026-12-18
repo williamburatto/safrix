@@ -1,0 +1,257 @@
+{
+  "versao": "2026-12-07",
+  "observacao": "Câmbio e preços de crédito são hipóteses de demonstração; atualizar antes de decidir. Status e normas têm fonte e data.",
+  "cambio_referencia": "Unidades da moeda local por 1 dólar (hipótese de demonstração, dez./2026)",
+  "paises": {
+    "BR": {
+      "nome": "Brasil",
+      "moeda": "BRL",
+      "por_usd": 5.3,
+      "biometano": {
+        "status": "regulado",
+        "norma": "Resoluções ANP nº 995, 996 e 1.006/2026",
+        "fonte": "ABREN; Cibiogás"
+      },
+      "instrumentos": [
+        {
+          "nome": "CBIO (RenovaBio)",
+          "tipo": "certificado de biocombustível",
+          "status": "vigente",
+          "fonte": "Lei nº 13.576/2017"
+        },
+        {
+          "nome": "CGOB",
+          "tipo": "garantia de origem do biometano",
+          "status": "vigente",
+          "fonte": "Resolução ANP nº 996/2026"
+        },
+        {
+          "nome": "SBCE",
+          "tipo": "mercado regulado de carbono",
+          "status": "em implantação",
+          "fonte": "Lei nº 15.042/2024"
+        },
+        {
+          "nome": "CS-SAF",
+          "tipo": "certificado de SAF (book-and-claim)",
+          "status": "a partir de 2027",
+          "fonte": "Decreto nº 13.094/2026"
+        }
+      ],
+      "credito_biometano": {
+        "mecanismo": "CGOB",
+        "preco_local_por_nm3": 0.6,
+        "base": "R$ 60 por CGOB (hipótese)"
+      },
+      "credito_carbono": {
+        "mecanismo": "voluntário / SBCE futuro",
+        "preco_usd_t": 5.0,
+        "aceita_metano_evitado": true,
+        "base": "hipótese"
+      },
+      "prioridade": "base",
+      "gas_industrial_usd_mmbtu": 16.0,
+      "taxa_desconto": 0.12,
+      "fator_capex": 1.0
+    },
+    "CO": {
+      "nome": "Colômbia",
+      "moeda": "COP",
+      "por_usd": 3150.0,
+      "biometano": {
+        "status": "regulado, em revisão",
+        "norma": "Resolução CREG 240/2016 (injeção); revisão aberta pela Circular CREG 283/2026",
+        "fonte": "CREG; UPME"
+      },
+      "instrumentos": [
+        {
+          "nome": "Imposto nacional ao carbono",
+          "tipo": "imposto com compensação por créditos",
+          "status": "vigente: COP 29.070/t; compensação até 50% (proposta de 25%)",
+          "fonte": "Carbon Pulse (2026)"
+        },
+        {
+          "nome": "Mercados de carbono",
+          "tipo": "sistema nacional (cumprimento e voluntário)",
+          "status": "regulamentado pelo Decreto 973/2026",
+          "fonte": "KPMG Colômbia (ago. 2026)"
+        },
+        {
+          "nome": "Corredor regional de SAF",
+          "tipo": "acordo regional",
+          "status": "cartas de intenção (abr. 2026)",
+          "fonte": "Portafolio"
+        }
+      ],
+      "credito_biometano": {
+        "mecanismo": "certificado voluntário",
+        "preco_local_por_nm3": 0.0,
+        "base": "sem certificado regulado"
+      },
+      "credito_carbono": {
+        "mecanismo": "compensação do imposto ao carbono",
+        "preco_usd_t": 7.0,
+        "aceita_metano_evitado": true,
+        "base": "abaixo do imposto (~US$ 9/t); hipótese"
+      },
+      "prioridade": "1ª",
+      "gas_industrial_usd_mmbtu": 11.0,
+      "taxa_desconto": 0.13,
+      "fator_capex": 1.1
+    },
+    "CL": {
+      "nome": "Chile",
+      "moeda": "CLP",
+      "por_usd": 940.0,
+      "biometano": {
+        "status": "a verificar",
+        "norma": "—",
+        "fonte": "—"
+      },
+      "instrumentos": [
+        {
+          "nome": "Imposto verde",
+          "tipo": "imposto com compensação (SCE)",
+          "status": "vigente; uso de compensação subiu de 1% para 20% das emissões tributáveis (2023–2024)",
+          "fonte": "Carbon Pulse"
+        },
+        {
+          "nome": "Meta de SAF",
+          "tipo": "política de aviação",
+          "status": "50% do consumo aéreo até 2050",
+          "fonte": "El Desconcierto (jul. 2026)"
+        }
+      ],
+      "credito_biometano": {
+        "mecanismo": "—",
+        "preco_local_por_nm3": 0.0,
+        "base": "sem certificado regulado"
+      },
+      "credito_carbono": {
+        "mecanismo": "compensação do imposto verde",
+        "preco_usd_t": 4.0,
+        "aceita_metano_evitado": true,
+        "base": "abaixo do imposto; hipótese"
+      },
+      "prioridade": "2ª",
+      "gas_industrial_usd_mmbtu": 13.0,
+      "taxa_desconto": 0.1,
+      "fator_capex": 1.1
+    },
+    "MX": {
+      "nome": "México",
+      "moeda": "MXN",
+      "por_usd": 18.5,
+      "biometano": {
+        "status": "a verificar",
+        "norma": "—",
+        "fonte": "—"
+      },
+      "instrumentos": [
+        {
+          "nome": "Sistema de comércio de emissões",
+          "tipo": "mercado regulado",
+          "status": "em implantação",
+          "fonte": "Carbon Pulse"
+        },
+        {
+          "nome": "Imposto sobre combustíveis fósseis",
+          "tipo": "imposto",
+          "status": "vigente",
+          "fonte": "CEPAL"
+        }
+      ],
+      "credito_biometano": {
+        "mecanismo": "—",
+        "preco_local_por_nm3": 0.0,
+        "base": "sem certificado regulado"
+      },
+      "credito_carbono": {
+        "mecanismo": "voluntário",
+        "preco_usd_t": 4.0,
+        "aceita_metano_evitado": true,
+        "base": "hipótese"
+      },
+      "prioridade": "3ª",
+      "gas_industrial_usd_mmbtu": 6.0,
+      "taxa_desconto": 0.12,
+      "fator_capex": 1.05
+    },
+    "AR": {
+      "nome": "Argentina",
+      "moeda": "ARS",
+      "por_usd": 1450.0,
+      "biometano": {
+        "status": "a verificar",
+        "norma": "Padrão regional de biogás em acordo com província (EcoRegistry)",
+        "fonte": "Argus"
+      },
+      "instrumentos": [
+        {
+          "nome": "Imposto ao dióxido de carbono",
+          "tipo": "imposto sobre combustíveis",
+          "status": "vigente",
+          "fonte": "LexLatin; CEPAL"
+        }
+      ],
+      "credito_biometano": {
+        "mecanismo": "certificado voluntário regional",
+        "preco_local_por_nm3": 0.0,
+        "base": "a verificar"
+      },
+      "credito_carbono": {
+        "mecanismo": "voluntário",
+        "preco_usd_t": 4.0,
+        "aceita_metano_evitado": true,
+        "base": "hipótese"
+      },
+      "prioridade": "3ª",
+      "gas_industrial_usd_mmbtu": 5.0,
+      "taxa_desconto": 0.2,
+      "fator_capex": 1.15
+    },
+    "PE": {
+      "nome": "Peru",
+      "moeda": "PEN",
+      "por_usd": 3.7,
+      "biometano": {
+        "status": "a verificar",
+        "norma": "—",
+        "fonte": "—"
+      },
+      "instrumentos": [
+        {
+          "nome": "Corredor regional de SAF",
+          "tipo": "acordo regional",
+          "status": "cartas de intenção (abr. 2026)",
+          "fonte": "Portafolio"
+        }
+      ],
+      "credito_biometano": {
+        "mecanismo": "—",
+        "preco_local_por_nm3": 0.0,
+        "base": "sem certificado regulado"
+      },
+      "credito_carbono": {
+        "mecanismo": "voluntário",
+        "preco_usd_t": 4.0,
+        "aceita_metano_evitado": true,
+        "base": "hipótese"
+      },
+      "prioridade": "a estudar",
+      "gas_industrial_usd_mmbtu": 5.5,
+      "taxa_desconto": 0.11,
+      "fator_capex": 1.15
+    }
+  },
+  "fatores_metano": {
+    "observacao": "Fração do metano que seria emitida sem o projeto (linha de base). Hipóteses conservadoras para triagem; projetos reais usam a metodologia do mecanismo de crédito.",
+    "dejeto suíno": 0.6,
+    "dejeto suíno e aves": 0.5,
+    "resíduo urbano": 0.45,
+    "vinhaça e torta": 0.1,
+    "vinhaça de milho": 0.1,
+    "efluente industrial": 0.4
+  },
+  "premissas_economicas": "Preço do gás industrial (US$/MMBtu), taxa de desconto e fator de custo de investimento por país são hipóteses de triagem."
+}

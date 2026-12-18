@@ -1,0 +1,37 @@
+# Testes automáticos do GitHub (opcional).
+# Para ativar: no GitHub, Add file → Create new file, digite o nome .github/workflows/testes.yml
+# (as barras criam as pastas) e cole este conteúdo. Depois disso, este arquivo pode ser apagado.
+# Roda os testes a cada push e pull request. Se ficar vermelho, a mudança não entra na main.
+name: testes
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Instalar
+        run: |
+          pip install -r requirements.txt
+          pip install pytest
+      - name: Testes
+        run: python -m pytest -q
+      - name: App compila e textos são válidos
+        run: |
+          python -m py_compile safrix_app.py safrix_telas.py streamlit_app.py
+          python -c "from safrix_textos import validar; e = validar(); assert not e, e"
+          python safrix_cli.py verificar
+      - name: Nenhum segredo versionado
+        run: |
+          if git ls-files | grep -qE '(\.db|secrets\.toml|\.env)$'; then
+            echo "Arquivo proibido versionado:"; git ls-files | grep -E '(\.db|secrets\.toml|\.env)$'; exit 1
+          fi
