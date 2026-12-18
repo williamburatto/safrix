@@ -1,9 +1,0 @@
-__pycache__/
-*.pyc
-.pytest_cache/
-*.db
-.streamlit/secrets.toml
-saidas/
-certificacao_lastro.md
-relatorio_bioplan.html
-.env
